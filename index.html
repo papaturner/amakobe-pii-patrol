@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amakobe PII Patrol</title>
+  <meta name="claude:search" content="A browser game where you play a data analyst cleaning a customer spreadsheet without leaking personal info. Five modes: Story, Academy lessons, Practice drills, a seeded Daily Case and endless Overtime. Six minigames with countdowns, a shredder belt reflex game and a boss round, a saved leaderboard and badges. Styled like a case file on a green desk blotter with rubber stamp buttons. A data privacy and data cleansing educational game.">
+  <meta name="description" content="Amakobe PII Patrol: a data-cleaning adventure game. Clean a customer file without leaking anyone's personal info.">
+  <!-- the fonts live in fonts/ so the page works with no internet at all -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- the scoreboard strip across the top -->
+  <header id="hud">
+    <span id="hud-left">NEW ANALYST</span>
+    <span id="hud-right"><button id="hud-quit" class="quit" hidden></button><span id="hud-combo" hidden></span><span id="hud-score">SCORE 0</span><span id="hud-shields"></span></span>
+  </header>
+
+  <!-- every screen of the game gets drawn in here -->
+  <main id="stage"></main>
+
+  <!-- the portfolio part, under the game -->
+  <section id="about">
+    <h2>About this project</h2>
+    <p>I built Amakobe PII Patrol for my Security in Artificial Intelligence class at Full Sail University.
+       In the scenario my manager needs a report on card types, age ranges and zip codes from a file packed with fake
+       personal information. Instead of a plain script I turned the cleaning into a game, so anyone can learn what PII is
+       and how to handle it.</p>
+    <div class="cols">
+      <div>
+        <h3>How the real cleaning works (Python)</h3>
+        <ol>
+          <li>Skip the junk second header row</li>
+          <li>Give every customer a plain User ID</li>
+          <li>Keep Card Type</li>
+          <li>Address becomes Zip Code only</li>
+          <li>Date of birth becomes an Age Range</li>
+          <li>Flag the impossible birthdays as Unknown</li>
+          <li>Never copy Name, SSN, Card Number, Expire Date or Phone</li>
+          <li>Regex scan the result for anything shaped like PII</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Built with</h3>
+        <ul>
+          <li><b>Python</b> + <b>tkinter</b> for the desktop game</li>
+          <li><b>pandas</b> to load, clean and count the data</li>
+          <li><b>matplotlib</b> for the report charts</li>
+          <li><b>regex</b> for the final PII scan</li>
+          <li><b>HTML, CSS and JavaScript</b> for this web version. Sounds are made with the Web Audio API, no files.</li>
+        </ul>
+        <p class="small">This website never sees the raw file. It only uses totals and safe rows that the Python app exported
+          after cleaning. Your leaderboard is saved in your own browser.</p>
+      </div>
+    </div>
+    <p class="small">Made by Maxwell Turner. All data in the original file is fake.</p>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
